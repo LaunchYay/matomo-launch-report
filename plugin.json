@@ -1,0 +1,23 @@
+{
+    "name": "LaunchReport",
+    "version": "0.1.0",
+    "description": "What a launch day brought: visits per source, next to what the same weekday usually brings.",
+    "theme": false,
+    "require": {
+        "matomo": ">=5.4.0,<7.0.0-b1"
+    },
+    "authors": [
+        {
+            "name": "LaunchYay",
+            "homepage": "https://launchyay.com"
+        }
+    ],
+    "homepage": "https://launchyay.com",
+    "license": "MIT",
+    "keywords": ["launch", "referrers", "campaign", "comparison", "baseline"],
+    "category": "insights",
+    "support": {
+        "issues": "https://github.com/LaunchYay/matomo-launch-report/issues",
+        "source": "https://github.com/LaunchYay/matomo-launch-report"
+    }
+}
