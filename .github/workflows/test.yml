@@ -1,0 +1,29 @@
+name: test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  matomo:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        matomo: ['5', '6']
+    steps:
+      - uses: actions/checkout@v5
+      - name: a fresh Matomo with this plugin
+        run: |
+          docker network create n
+          docker run -d --name db --network n -e MARIADB_ROOT_PASSWORD=r -e MARIADB_DATABASE=matomo -e MARIADB_USER=matomo -e MARIADB_PASSWORD=m mariadb:11 --max-allowed-packet=64MB
+          docker run -d --name mt --network n -p 8080:80 -e MATOMO_DATABASE_HOST=db -e MATOMO_DATABASE_USERNAME=matomo -e MATOMO_DATABASE_PASSWORD=m -e MATOMO_DATABASE_DBNAME=matomo matomo:${{ matrix.matomo }}-apache
+          for i in $(seq 40); do curl -sf http://localhost:8080/ > /dev/null && break; sleep 3; done
+          docker exec mt mkdir -p plugins/LaunchReport
+          for f in *.php plugin.json README.md Reports Categories lang docs; do docker cp $f mt:/var/www/html/plugins/LaunchReport/; done
+          docker exec mt chown -R www-data plugins/LaunchReport
+          grep -n "VERSION = " <(docker exec mt cat core/Version.php)
+      - run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          python3 tests/try.py http://localhost:8080
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: 'shots-${{ matrix.matomo }}', path: shots }
