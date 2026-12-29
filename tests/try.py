@@ -53,10 +53,10 @@ with sync_playwright() as pw:
         direct = next(v for k, v in got.items() if k.lower().startswith("direct"))
         assert direct == (31, 10, 21), direct
         assert got["Google"] == (9, 6, 3) and got["blog.example.net"] == (0, 1, -1), got
-        assert got["news.ycombinator.com"][2] == 24 and got["Campaign: launch-mail"] == (12, 0, 12), got
+        assert got["Hacker News"][2] == 24 and got["Campaign: launch-mail"] == (12, 0, 12), got
         assert sum(v[0] for v in got.values()) == 104, got
         two = ask(method="LaunchReport.getSources", idSite=1, period="range", date=f"{day},{day + datetime.timedelta(days=1)}", filter_limit=-1)
-        assert next(r for r in two if r["label"] == "news.ycombinator.com")["nb_visits"] == 29, two
+        assert next(r for r in two if r["label"] == "Hacker News")["nb_visits"] == 29, two
         for period in ("week", "month", "year"): assert isinstance(ask(method="LaunchReport.getSources", idSite=1, period=period, date=str(day)), list), period
         assert len(ask(method="LaunchReport.getSources", idSite=1, period="day", date=f"{day - datetime.timedelta(days=2)},{day}")) == 3
         early = ask(method="LaunchReport.getSources", idSite=1, period="day", date=str(born)); assert early == [], early
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         p.goto(f"{AT}/index.php?module=CoreHome&action=index&{q}#?{q}&category=Referrers_Referrers&subcategory=LaunchReport_Name"); p.wait_for_timeout(12000); shot("report")
         t = p.inner_text("body"); assert "Above usual" in t or "ABOVE USUAL" in t.upper(), t[:600]
         assert "All sources together: 104 visits, usually 17" in t, t[-900:]
-        assert t.index("news.ycombinator.com") < t.index("Google"), "not sorted"
+        assert t.index("Hacker News") < t.index("Google"), "not sorted"
         p.set_viewport_size({"width": 1280, "height": 760}); p.screenshot(path="shots/Launch_report.png")
         print("the page is right")
     except Exception as x:
