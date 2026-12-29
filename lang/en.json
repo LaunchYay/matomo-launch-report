@@ -1,0 +1,14 @@
+{
+    "LaunchReport": {
+        "Name": "Launch report",
+        "Documentation": "Choose the day of a launch, a newsletter or a post. You see how many visits each source brought that day, how many it usually brings on the same weekday (the average of the four weeks before), and the difference.",
+        "Usual": "Usual visits",
+        "UsualDocumentation": "The average of the same source in the periods before: for a day the same weekday in the four weeks before, for a week the four weeks before, for a month the three months before, for a year the year before.",
+        "Extra": "Above usual",
+        "ExtraDocumentation": "The visits of this period minus the usual visits. Below zero, the source brought fewer than usual.",
+        "Campaign": "Campaign: %s",
+        "InAll": "All sources together: %1$s visits, usually %2$s. Periods compared with: %3$s.",
+        "NothingToCompare": "There is no earlier period to compare with yet, so everything counts as above usual.",
+        "OneWebsite": "This report is for one website at a time."
+    }
+}

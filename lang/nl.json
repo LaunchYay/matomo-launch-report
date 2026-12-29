@@ -1,0 +1,14 @@
+{
+    "LaunchReport": {
+        "Name": "Lanceringsrapport",
+        "Documentation": "Kies de dag van een lancering, een nieuwsbrief of een bericht. U ziet hoeveel bezoeken elke bron die dag bracht, hoeveel die bron meestal brengt op dezelfde weekdag (het gemiddelde van de vier weken ervoor), en het verschil.",
+        "Usual": "Gewone bezoeken",
+        "UsualDocumentation": "Het gemiddelde van dezelfde bron in de perioden ervoor: voor een dag dezelfde weekdag in de vier weken ervoor, voor een week de vier weken ervoor, voor een maand de drie maanden ervoor, voor een jaar het jaar ervoor.",
+        "Extra": "Meer dan gewoon",
+        "ExtraDocumentation": "De bezoeken van deze periode min de gewone bezoeken. Onder nul bracht de bron er minder dan anders.",
+        "Campaign": "Campagne: %s",
+        "InAll": "Alle bronnen samen: %1$s bezoeken, gewoonlijk %2$s. Aantal perioden waarmee is vergeleken: %3$s.",
+        "NothingToCompare": "Er is nog geen eerdere periode om mee te vergelijken, dus alles telt als meer dan gewoon.",
+        "OneWebsite": "Dit rapport is voor één website tegelijk."
+    }
+}
